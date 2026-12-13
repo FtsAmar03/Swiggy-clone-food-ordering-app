@@ -12,10 +12,12 @@ export default function Restaurant(){
         
 
     async function fetchData(){
-        const proxyServer="https://cors-anywhere.herokuapp.com/";
-        const swiggyAPI="https://www.swiggy.com/dapi/restaurants/list/v5?lat=28.7040592&lng=77.10249019999999&is-seo-homepage-enabled=true";
-      const response= await fetch(proxyServer+swiggyAPI);
-      const data=await response.json();
+        
+       const response = await fetch("/api/restaurants");
+       if (!response.ok) {
+       throw new Error("Failed to fetch restaurants");
+        }
+        const data = await response.json();
       const cards = data?.data?.cards || [];
       const restaurantCard = cards.find(
                 (item) => item?.card?.card?.gridElements?.infoWithStyle?.restaurants
