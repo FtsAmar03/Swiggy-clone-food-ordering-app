@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import RestCard from "./RestCard";
 import Shimmer from "./Shimmer";
-import { useDispatch } from "react-redux";
+import { useDispatch,useSelector } from "react-redux";
 import { setRestaurants } from "../Store/CartSlicer";
 
 export default function Restaurant(){
 
     const dispatch=useDispatch();
-    const RestData=useSelector((state)=>state.restaurantslice.restaurants);
+    const RestData=useSelector((state)=>state.cartsslice.restaurants);
 
 
     useEffect(()=>{
@@ -32,7 +32,7 @@ export default function Restaurant(){
 
     }
      fetchData();
-    },[RestCard.length,dispatch])
+    },[RestData.length,dispatch])
 
     // console.log(RestData);
 

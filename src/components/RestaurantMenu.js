@@ -12,7 +12,7 @@ export default function RestaurantMenu(){
     const [selected,setSelected]=useState([]);
 
     const RestData=useSelector(
-        (state)=>state.restaurantsslice.menusById[id] || []
+        (state)=>state.cartsslice.menusById[id] || []
     );
 
     useEffect(()=>{
