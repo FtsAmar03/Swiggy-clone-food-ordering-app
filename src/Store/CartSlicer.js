@@ -1,10 +1,13 @@
 import {createSlice} from "@reduxjs/toolkit";
+import restaurants from "../../api/restaurants";
 
 const cart=createSlice({
     name:'cartsslice',
     initialState:{
         items:[],
         count:0,
+        restaurants:[],
+        menusById:{}
     },
     reducers:{
       addItems:(state,action)=>{
@@ -26,10 +29,18 @@ const cart=createSlice({
             state.items=state.items.filter(item=>item.id!=action.payload.id);
         }
         state.count--;
-      }
-    }
+      },
+      //Restaurants Global state
+      setRestaurants:(state, action)=>{
+        state.restaurants=action.payload;
+      },
+      setMenu:(state, action)=>{
+        const {id, menu}=action.payload;
+        state.menusById[id]=menu;
+      },
+    },
 
-})
+});
 
-export const {addItems,IncrementItems,DecrementItems}=cart.actions;
+export const {addItems,IncrementItems,DecrementItems,setRestaurants,setMenu}=cart.actions;
 export default cart.reducer;

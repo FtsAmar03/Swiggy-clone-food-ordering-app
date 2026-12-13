@@ -1,16 +1,23 @@
 import { useEffect,useState } from "react";
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
+import { useDispatch,useSelector } from "react-redux";
+import { setMenu } from "../Store/CartSlicer";
 import MenuCard from "./MenuCard";
-import { Link } from "react-router";
+
 
 export default function RestaurantMenu(){
     let {id}=useParams();
     console.log(id);
+    const dispatch=useDispatch();
     const [selected,setSelected]=useState([]);
 
-    const[RestData, setRestData]=useState([]);
+    const RestData=useSelector(
+        (state)=>state.restaurantsslice.menusById[id] || []
+    );
 
     useEffect(()=>{
+
+        if(RestData.length>0) return;
          async function fetchData(){
         const response = await fetch(`/api/menu?restaurantId=${id}`);
         const data = await response.json();
@@ -19,11 +26,11 @@ export default function RestaurantMenu(){
 
       const filterData=tempData.filter((items)=>'title' in items?.card?.card)
       
-      setRestData(filterData);
+      dispatch(setMenu({id, menu:filterData}));
 
     }
      fetchData();
-    },[])
+    },[id, RestData.length,dispatch])
    
     console.log(RestData);
 

@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 import RestCard from "./RestCard";
 import Shimmer from "./Shimmer";
+import { useDispatch } from "react-redux";
+import { setRestaurants } from "../Store/CartSlicer";
 
 export default function Restaurant(){
 
-    const [RestData,setRestData]=useState([]);
+    const dispatch=useDispatch();
+    const RestData=useSelector((state)=>state.restaurantslice.restaurants);
 
 
     useEffect(()=>{
 
-        
+    if(RestData.length>0) return;
 
     async function fetchData(){
         
@@ -24,11 +27,12 @@ export default function Restaurant(){
             );
         const restaurants =
                 restaurantCard?.card?.card?.gridElements?.infoWithStyle?.restaurants || [];
-      setRestData(restaurants);
+      
+            dispatch(setRestaurants(restaurants));
 
     }
      fetchData();
-    },[])
+    },[RestCard.length,dispatch])
 
     // console.log(RestData);
 
